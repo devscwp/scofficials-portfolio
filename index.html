@@ -1,87 +1,189 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SC Official - Portfolio</title>
-    <link rel="icon" type="image/png" href="sco-f.png" />
-    <link rel="stylesheet" href="style.css">
-    <script src="https://kit.fontawesome.com/2fac885c18.js" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Report Cards of SCO</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:Inter,system-ui,sans-serif;
+  background:#080d18;color:#e8edf7;
+  min-height:100vh;
+}
+header{
+  height:75px;border-bottom:1px solid #202b3e;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 7%;background:#0b1220;
+}
+.brand{font-size:19px;font-weight:750;letter-spacing:-.5px}
+.brand span{color:#5795ff}
+.private{font-size:11px;color:#8da1bd;border:1px solid #344258;
+padding:6px 11px;border-radius:20px}
+main{max-width:1100px;margin:65px auto;padding:0 24px}
+.eyebrow{color:#6ea3ff;font-size:12px;font-weight:700;letter-spacing:2px}
+h1{font-size:clamp(30px,5vw,48px);margin:15px 0 12px;letter-spacing:-1.8px}
+.sub{color:#8d9bb1;line-height:1.7;font-size:14px}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:15px;margin:35px 0 45px;
+}
+.stat,.report{
+ background:#101a2b;border:1px solid #23324a;
+ border-radius:13px;padding:22px;
+}
+.stat small{color:#8495af;font-size:12px}
+.stat strong{display:block;font-size:27px;margin-top:9px}
+.section-head{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:12px;margin-bottom:18px;
+}
+h2{font-size:19px}
+.search{
+ background:#101a2b;border:1px solid #293850;
+ color:white;padding:11px 14px;border-radius:9px;
+ outline:none;width:210px;
+}
+.reports{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:15px;
+}
+.report{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;transition:.2s;text-decoration:none;color:inherit;
+}
+.report:hover{
+ border-color:#5795ff;transform:translateY(-3px);
+ background:#14223a;
+}
+.left{display:flex;align-items:center;gap:15px}
+.number{
+ width:48px;height:48px;border-radius:11px;
+ background:#1b3155;color:#79aaff;
+ display:grid;place-items:center;font-weight:800;
+}
+.report h3{font-size:15px}
+.report p{font-size:12px;color:#8191aa;margin-top:5px}
+.arrow{color:#79aaff;font-size:21px}
+.empty{
+ grid-column:1/-1;text-align:center;padding:45px;
+ color:#8191aa;background:#101a2b;border-radius:13px;
+}
+footer{
+ text-align:center;color:#65758d;font-size:12px;
+ padding:55px 15px;
+}
+@media(max-width:650px){
+ main{margin:42px auto}
+ .stats{gap:8px}
+ .stat{padding:15px}
+ .stat strong{font-size:22px}
+ .reports{grid-template-columns:1fr}
+ .section-head{align-items:flex-start;flex-direction:column}
+ .search{width:100%}
+}
+</style>
 </head>
 <body>
-    <header>
-        <div class="logo">
-            <a href="https://devscwp.github.io/scofficials-portfolio"><img src="SC_Official.png" alt="Scofficials Logo"></a>
-        </div>
-        <nav>
-            <ul class="nav-menu">
-                <li><a href="https://devscwp.github.io/scofficials-portfolio">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="https://devscwp.github.io/contact">Contact</a></li>
-            </ul>
-        </nav>      
-    </header>
 
-    <main>
-        <section id="about">
-            <h2>About Me</h2>
-            <p>Welcome to SC Officials! I am a passionate web developer dedicated to creating stunning and functional websites.</p>
-            <a href="#" id="cbtn">Contact</a>
-        </section>
+<header>
+ <div class="brand">SCO <span>/ WEEKLY REPORTS</span></div>
+ <div class="private">PERSONAL WORKSPACE</div>
+</header>
 
-        <div id="services">
-            <h2>WHAT I DO</h2>
-            <p>My Services</p>
-        </div>
-        <div class="container">
-            <div class="box">
-                <i class="fa-brands fa-wordpress"></i>
-                <h3>WordPress Developer</h3>
-                <p>Passionate WordPress developer dedicated to crafting websites that are intuitive and flexible. I find joy in creating solutions that are both user-friendly and adaptable</p>
-            </div>
-            <div class="box">
-                <i class="fa-solid fa-code"></i>
-                <h3>HTML & CSS Styling</h3>
-                <p>With solid HTML and CSS skills, I design responsive layouts that enhance website aesthetics and usability.</p>
-            </div>
-        </div>        
-    </main>
-    <div id="bprojects">
-        <h2>Some of my  projects</h2>
-        <div class="image-container">
-            <a href="https://productspickshub.blogspot.com/"><img src="Screenshot.png" alt="Screenshot 1"></a>
-            <a href="https://teknosearchengine.blogspot.com/"><img src="Screenshot (2).png" alt="Screenshot 2"></a>
-        </div>        
+<main>
+ <div class="eyebrow">ACADEMIC TRACKING SYSTEM</div>
+ <h1>Weekly Report Cards.</h1>
+ <p class="sub">
+ Your personal study journey, documented week by week.<br>
+ Track your consistency, progress and academic performance.
+ </p>
+
+ <div class="stats">
+  <div class="stat">
+   <small>Total Reports</small>
+   <strong id="total">—</strong>
+  </div>
+  <div class="stat">
+   <small>Latest Report</small>
+   <strong id="latest">—</strong>
+  </div>
+  <div class="stat">
+   <small>Tracking Status</small>
+   <strong style="color:#50d69a">Active</strong>
+  </div>
+ </div>
+
+ <div class="section-head">
+  <h2>All Weekly Reports</h2>
+  <input class="search" id="search" placeholder="Search reports...">
+ </div>
+
+ <div class="reports" id="reports">
+  <div class="empty">Loading reports...</div>
+ </div>
+</main>
+
+<footer>
+ SCO · WEEKLY REPORT CARDS<br><br>
+ Personal Academic Progress Tracking System
+</footer>
+
+<script>
+let allReports = [];
+
+async function loadReports(){
+ const container = document.getElementById("reports");
+
+ try{
+  const response = await fetch("./reports.json?t=" + Date.now());
+  if(!response.ok) throw new Error("Reports unavailable");
+
+  allReports = await response.json();
+
+  document.getElementById("total").textContent = allReports.length;
+  document.getElementById("latest").textContent =
+   allReports.length ? "Week " + allReports[0].week : "—";
+
+  renderReports(allReports);
+ }catch(error){
+  container.innerHTML =
+   '<div class="empty">Unable to load reports. Please try again later.</div>';
+ }
+}
+
+function renderReports(items){
+ const container = document.getElementById("reports");
+
+ if(!items.length){
+  container.innerHTML =
+   '<div class="empty">No matching weekly reports found.</div>';
+  return;
+ }
+
+ container.innerHTML = items.map((report,index)=>`
+  <a class="report" href="${report.url}">
+   <div class="left">
+    <div class="number">${String(report.week).padStart(2,"0")}</div>
+    <div>
+     <h3>${report.title}</h3>
+     <p>Weekly Academic Progress · Report #${report.week}</p>
     </div>
-    <div id="contact">
-        <h2>Contact</h2>
-        <p>Are You Looking For Your Business Online Presence? I am here. 🙂</p>
-    
-        <div class="contact-info">           
-            <div class="info-box">
-                <i class="fa-solid fa-user"></i>
-                <h4>SC Official</h4>
-                <p>Web Developer (WordPress)</p>
-            </div>
-            <div class="info-box">
-                <i class="fa-solid fa-user-clock"></i>
-                <h4>Freelance</h4>
-                <p>Coming soon</p>
-            </div> 
-            <div class="info-box">
-                <i class="fa-solid fa-envelope"></i>
-                <h4>Email</h4>
-                <p class="myemail"><a href="mailto:itssc.officials@gmail.com">itssc.officials@gmail.com</a></p>
-            </div>
-        </div>
-    </div>   
-    <footer>
-        <h2>Contact Me</h2>
-        <p class="myemail">Email: <a href="mailto:itssc.officials@gmail.com">itssc.officials@gmail.com</a></p>
-        <hr>
-        <p>© 2024 SC Officials. All rights reserved.</p>
-    </footer>
-    <script src="engine.js"></script>
+   </div>
+   <span class="arrow">↗</span>
+  </a>
+ `).join("");
+}
+
+document.getElementById("search").addEventListener("input",e=>{
+ const query=e.target.value.toLowerCase();
+ renderReports(allReports.filter(r=>
+  r.title.toLowerCase().includes(query) ||
+  r.filename.toLowerCase().includes(query)
+ ));
+});
+
+loadReports();
+</script>
 </body>
 </html>
